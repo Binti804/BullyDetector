@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberBully Shield - Bullying Detector</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ CyberBully Shield</h1>
+            <p>AI-powered bullying detection system</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <h2>Analyze Comment for Bullying</h2>
+                <textarea id="commentInput" placeholder="Paste a social media comment here..."></textarea>
+                <button id="analyzeBtn">🔍 Analyze Comment</button>
+                <button id="clearBtn">🗑️ Clear</button>
+            </div>
+
+            <!-- YOUTUBE SECTION -->
+            <div class="youtube-section">
+                <h2>📺 Analyze YouTube Comments</h2>
+                <input type="text" id="youtubeUrl" placeholder="Paste YouTube video URL here..." />
+                <button id="fetchCommentsBtn">🔍 Fetch & Analyze Comments</button>
+                <div id="youtubeResults"></div>
+            </div>
+
+            <!-- NEW SCREENSHOT SECTION -->
+            <div class="screenshot-section">
+                <h2>📸 Analyze Screenshot Comments</h2>
+                <p class="subtitle">Upload a screenshot of YouTube comments to analyze</p>
+                
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="screenshotInput" accept="image/*" style="display: none;">
+                    <div class="upload-box" onclick="document.getElementById('screenshotInput').click()">
+                        <div class="upload-icon">📁</div>
+                        <p><strong>Click to upload screenshot</strong></p>
+                        <p class="upload-hint">Supports PNG, JPG, JPEG</p>
+                    </div>
+                </div>
+                
+                <button id="analyzeScreenshotBtn">🔍 Analyze Screenshot</button>
+                <div id="screenshotResults"></div>
+            </div>
+
+            <div class="result-section">
+                <h2>Analysis Result</h2>
+                <div id="result" class="hidden">
+                    <div class="result-box">
+                        <h3 id="resultLabel">Loading...</h3>
+                        <p id="resultText"></p>
+                        <div class="confidence">
+                            <span>Confidence: </span>
+                            <span id="confidenceValue">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GRAPH BUTTON SECTION -->
+                <div class="graph-section" id="graphSection" style="display: none;">
+                    <button id="viewGraphBtn" class="graph-btn">
+                        📊 View Bar Graph
+                    </button>
+                    <p class="graph-hint" id="graphHint">Visualize bullying statistics from analyzed comments</p>
+                </div>
+            </div>
+
+            <div class="examples">
+                <h3>💡 Try These Examples:</h3>
+                <div class="example-buttons">
+                    <button class="example-btn" data-text="You are so stupid and worthless">Example 1: Direct Insult</button>
+                    <button class="example-btn" data-text="This is a great post, thanks for sharing!">Example 2: Positive Comment</button>
+                    <button class="example-btn" data-text="I hate you and hope you fail">Example 3: Hate Speech</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by custom-trained AI model | Accuracy: 86.1%</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+<button onclick="test()">Test API</button>
+<script>
+function test() {
+    fetch('http://localhost:8000/predict', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({text: 'You are so stupid and worthless'})
+    })
+    .then(r => r.json())
+    .then(data => {
+        alert(JSON.stringify(data, null, 2));
+    });
+}
+</script>
+</body>
+</html>
